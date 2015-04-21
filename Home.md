@@ -2,7 +2,7 @@
 Sagar Sen, Benoit Baudry, Jean-Marie Mottu
 IRISA/INRIA  Campus universitaire de Beaulieu, 35000 Rennes, France
 
-this is a constraint based approach at generating test models. they noted two sets of requirements to be fulfilled by a test generator. the first is to ensure that the test cases being generated conforms to the transformation model while the second is to ensure it also conforms to a particular test goal. four types of constraints, two for each requirements are then developed. the first is a meta-model of all possible models that can be generated while the second is a precondition all these models should meet. the other types of constraints which tries to fulfil a particular objective are "partitions on the input domain", which divides the input domain into partitions based on some criteria and ensures that at least one of the test cases generated fulfil the constraints in each partition. lastly we have "the test model objectives" that specify the properties to achieve a particular goal.
+this is a constraint based approach at generating test models. they noted two sets of requirements to be fulfilled by a test generator. the first is to ensure that the test cases being generated conforms to the transformation model while the second is to ensure it also conforms to a particular test goal. four types of constraints, two for each requirements are then developed. the first is a meta-model of all possible models that can be generated while the second is a precondition all these models should meet. the other types of constraints which tries to fulfil a particular objective are "partitions on the input domain", which divides the input domain into partitions based on some criteria and ensures that at least one of the test cases generated fulfil the constraints in each partition. lastly we have "the test model objectives" that specify the properties to achieve a particular goal. this approach is not scalable.
 
 
 
@@ -33,6 +33,11 @@ this approach transforms the meta-model into tree specifications and then Boltzm
 the containment relationship between elements of a meta-model makes it possible to generate a tree specification since they are  hierarchical and acyclic.
 
 
+
+[Test Cases Generation for Model Transformations from Structural Information ](http://ceur-ws.org/Vol-1104/5.pdf)
+
+this paper uses a variant of Genetic Algorithm to minimize the number of test cases generated and their (structural)difference from expected data as well as ensuring that most aspects of the meta-model elements are covered. this is done using some metrics such as "total number of associations" to value the structure of the meta-models. the tool generated takes in the source and target meta-model, the structural metrics and the transformation rules to generate the test cases.
+This problem is a combinatorial optimization problem and a heuristic search is needed that's why genetic algorithm is used. errors can occur in the meta-models or in the transformation rules. this approach recorded a high precision when compared to a traditional meta-model coverage only approach and it also generated fewer number of test cases(about 33% less). even though it was based on just a maximum of two evaluation criteria, it appears to be a scalable approach even though this will also depend on the number of parameters used as input values. what if the number of evaluation criteria is increased or a more complex sets of structural information is obtained, would the tool still function optimally?
 
 References
 1. Sen, S., Baudry, B., Mottu, J.M.: On combining multi-formalism knowledge to select test models for model transformation testing. In: IEEE International Conference on Software Testing, Lillehammer, Norway (April 2008)
