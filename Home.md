@@ -44,8 +44,32 @@ This problem is a combinatorial optimization problem and a heuristic search is n
 [Validation of Model Transformations – First Experiences Using a White Box Approach](http://is.uni-paderborn.de/uploads/tx_sibibtex/Validation_of_Model_Transformations_-_First_Experiences_Using_a_White_Box_Approach.pdf)
 
 this paper highlights six kinds of errors and proposes solutions for three. the errors include: incomplete meta-model, syntactic and semantic errors in the transformation rule, inconsistency,omission of desired properties and incorrect coding.these errors are also inter-related. the error of incomplete meta-model was tackled by generating meta-model templates from each conceptual rule. sets of test-cases can then be generated from these templates. it is important to note that this method is best for white-box testing so as to ensured adequate generation of templates for each rule. this method can also also be used to detect syntactic and semantic errors of the transformation language as well as errors due to incorrect coding. However if constraints are enforced for some elements and they are not captured in a rule, then this method cannot detect errors in them.
-to solve this, an approach using the constraints was used. syntactic errors occurs when constraints are violated. test cases are targeted at violating the constraints that depends on the changed elements after each transformation. the third approach is used to detect inconsistency. inconsistency errors usually occurs due to overlapping of the rules. test cases are generated from "critical pair" of rules. critical pairs are rules that can lead to production of the same models.
+to solve this, an approach using the constraints was used. syntactic errors occurs when constraints are violated. test cases are targeted at violating the constraints that depends on the changed elements after each transformation. these constraints are yet to be detected automatically. the third approach is used to detect inconsistency. inconsistency errors usually occurs due to overlapping of the rules. test cases are generated from "critical pair"[2] of rules. critical pairs are rules that can lead to production of the same models. a major issue here is in the formation of the critical pairs.
 
+
+
+[Metamodel-based Test Generation for Model Transformations: an Algorithm and a Tool ](http://www.irisa.fr/triskell/publis/2006/Brottier06a.pdf)
+ manual creation is tedious and error prone due to the complex nature of the models. no precise stopping criteria to formally ensure that the transformation has been sufficiently tested. A partition of a set of
+elements is a collection of n subsets A1, …, An such as A1, …, An do not overlap and the union of all subsets forms the initial set. These subsets are called equivalence classes. Generate effective meta model, then partitions then combine them to get model fragments which are specific features we are interested in. we may generate a test model that covers all model fragments(makes it hard to localize faults) or a test model for each fragment(huge number of test models leading to scalability issues). the size of the model is determined by the user by supplying a min and max number for each fragment. it uses Tarjan’s algorithm to prevent cyclic issues arising from the model conformance to the metamodel. it cannot handle static constraints
+
+
+
+
+[A TAXONOMY OF MODEL-BASED TESTING](http://www.cs.waikato.ac.nz/pubs/wp/2006/uow-cs-wp-2006-04.pdf)
+the test cases generated should be simpler, easier to check, modify and maintain than the system under test as well as capturing all the essential details of the system.
+
+
+
+
+
+
+
+PERSONAL
+1.can we generate test cases that will not only be useful for model transformations but other aspects too e.g model validation
+2. aim to generate large scalable models or minimize the number of test cases generated as long as most parts of the meta model are covered.
+3. Graph theory
 
 References
 1. Sen, S., Baudry, B., Mottu, J.M.: On combining multi-formalism knowledge to select test models for model transformation testing. In: IEEE International Conference on Software Testing, Lillehammer, Norway (April 2008)
+
+2. Kuster, J.M.: Definition and validation of model transformations. Software and Systems Modeling Volume 5, Number 3, (2006) 233–259
