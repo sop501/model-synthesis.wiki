@@ -61,13 +61,14 @@ the test cases generated should be simpler, easier to check, modify and maintain
 
 
 
+Decomposition of Test Cases in Model-Based Testing(Marcel Ibe Clausthal University of Technology, models conference)
+about 30-60 percent of software development is spent on testing
 
 
 
-PERSONAL
-1.can we generate test cases that will not only be useful for model transformations but other aspects too e.g model validation
-2. aim to generate large scalable models or minimize the number of test cases generated as long as most parts of the meta model are covered.
-3. Graph theory
+
+
+
 
 References
 1. Sen, S., Baudry, B., Mottu, J.M.: On combining multi-formalism knowledge to select test models for model transformation testing. In: IEEE International Conference on Software Testing, Lillehammer, Norway (April 2008)
