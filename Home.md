@@ -67,6 +67,13 @@ about 30-60 percent of software development is spent on testing
 
 
 
+[JST: An Automatic Test Generation Tool for Industrial Java Applications with Strings](http://www.cs.utah.edu/~ligd/publications/JST-ICSE13.pdf)
+
+In order to make the tool scale, we use relaxed solving, a two-tier execution and solving technique, to handle hybrid constraints at run-time. Specifically, we separate the two domains and avoid iterations between them when checking the satisfiability of an intermediate branch, and only apply the iterations at the end of a path. This key optimization enables us to achieve a good balance between accuracy and performance
+
+
+
+
 
 
 
