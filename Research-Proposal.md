@@ -34,6 +34,7 @@ The objective of this research is to come up with an approach of generating test
 
 **Proposed Approach**    
 Since most automatic generation process could not deal with complex constraints. I would like to propose a framework that uses a semi-automated approach towards generating models that exhibit the above characteristics. This framework is to be built on the existing epsilon framework[12] to produce valid metamodels that are repeatable, valid and flexible. Epsilon is a platform for building consistent interoperable family of languages and tools for different model management operations such as code generation, model refactoring, model to model transformation, model validation and so on.  Its basic language is the epsilon object language (EOL)[13] which is flexible and easily extensible. For each generation process, a seed is automatically generated, if not supplied by the user, in order to enforce repeatability.  The figure below gives an overview of the proposed approach.
+[Fig 1.0 proposed approach](file:///C:/Users/Popoola/Desktop/proposed%20framework.JPG)
 
 **Summary**     
 The aim of this research is to be able to generate valid, flexible and repeatable test models that can satisfy simple and complex constraints efficiently. It is hoped that on completion our framework would be able to enforce simple constraints efficiently compared to existing tools and also satisfy the complex constraints which cannot be handled by the existing tools.
