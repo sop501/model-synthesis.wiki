@@ -13,14 +13,24 @@ Some studies have been carried out towards automating the generation of test mod
 
 1)   Constraints approach. [3][4][5][6] In this approach, the metamodel and constraints are transformed into constraint satisfaction problem (CSP) or satisfiable modulo theories (SMT). These problems are then solved using a CSP or SMT solver and the resulting solution, are transformed back into valid instances of the metamodel. This approach is valid, flexible but inefficient, poor metamodel coverage and not repeatable.   
 2)   Model fragmentation [7]: in this approach, a partial model known as model fragment is manually created and the rest is the automatically generated from the partial model. The reason is that most of the times, there are specific properties the user is interested in when generating a model, however these properties have some other dependencies that must be satisfied in order to produce a valid model. The user the focus on the objects of interest i.e the model fragments, and the rest are then automatically generated. This approach is flexible, but inefficient, cannot handle constraints, has poor metamodel coverage, not repeatable and requires high human intervention for the supply of model fragments    
-3)   Grammar approach[8][9]: in this approach, the metamodel is transformed into a grammar with some grammar rules which are determined by patterns in the metamodel. These rules are used to guide the generation process. Relationships are then assigned to the instances generated. This approach efficient, but may produce invalid models. It is also inflexible and not repeatable    
-4)   Graph [2]: the metamodel is represented as trees b exploiting the hierarchical and acyclic properties in the metamodel. Large random trees corresponding to the tree specifications are then generated using Boltzman algorithm. These trees are then transformed back as instances of the metamodel. This approach efficient, but may produce invalid models. It is also inflexible and not repeatable
+3)   Configuration approach[8][9]: in this approach, the metamodel is transformed into a configuration model e.g graph with some rules which are determined by patterns in the metamodel. These rules are used to guide the generation process. Relationships are then assigned to the instances generated. This approach efficient, but may produce invalid models. It is also inflexible and not repeatable    
+4)   Tree Specification [2]: the metamodel is represented as trees b exploiting the hierarchical and acyclic properties in the metamodel. Large random trees corresponding to the tree specifications are then generated using Boltzman algorithm. These trees are then transformed back as instances of the metamodel. This approach efficient, but may produce invalid models. It is also inflexible and not repeatable
  
 **Existing Tools**    
 In this section I tried to review existing tools that based on different approaches listed above. 9 tools were chosen however only four were available at the time of writing this proposal. The four tools were then tested against a complex metamodel, the Ecore meta-model itself (Ecore.ecore), which is the object-oriented metamodeling language of the eclipse modelling framework (EMF) and has become the de-facto standard in model driven engineering. However none of the tools was able to generate an instance of the metamodel because not all of its features is supported.  A simplified version of the metamodel was then created and tested against a complex constraint: the “Eugenia” constraints[10]. Eugenia[11] is a model to model transformation tool that transforms a model in EMF into a graphical model in the graphical modelling framework (GMF). However some constraints has to be enforced on the EMF model for a smooth transformation. These set of constraints are what is referred to as Eugenia constraints.    
 The table below gives summary of my findings.
 
-
+% !TEX program = xelatex
+\begin{center}
+\begin{tabular}{ |c|c|c|c| } 
+ \hline
+ Tools & Avg Time(without constraints) & output with constraints & reason \\ 
+ Grimm[2] &250ms &Error: constraints is unsatisfiable  & does not support ocl function exists and names assignment \\ 
+ EMFtoCSP & 200ms&out of search space & constraints too complex \\ 
+RMG & 200ms&constraints cannot be translated to rmg specification & rmg is limited with graphical addition of constraints \\
+ \hline
+\end{tabular}
+\end{center}
 TABLE TO BE ADDED SOON
 
 
